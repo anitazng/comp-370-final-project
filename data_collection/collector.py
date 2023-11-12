@@ -9,7 +9,7 @@ def fetch_articles(api_key, news_keywords):
 
     response = requests.get(url).json()
 
-    json.dump(response, open('500_tswift_articles.json'))
+    json.dump(response, open('500_tswift_articles.json', 'w'))
 
 if __name__ == "__main__":
     fetch_articles(['taylor', 'swift']) # need to also pass in api key
