@@ -19,7 +19,7 @@ to belong to exactly one topic). For your open and later codings, just use the t
 Once your topics have been designed, manually annotate the rest of the articles in your dataset. While double
 annotation would usually be used, for this project (given time constraints), use single annotation.
 
-Characterize your topics by computing the 10 words in each category with the highest tf-idf scores (to compute
+Characterize your topics by computing the 10 words in each category with the highest tf-idf scores. To compute
 inverse document frequency, use all 500 articles that you originally collected.
 
 Conduct a second coding of the posts by assessing whether they are positive, negative, or neutral about
