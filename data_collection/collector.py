@@ -1,14 +1,17 @@
 import requests
 import json
 
-ARTICLE_TEMPLATE_URL = "https://newsapi.org/v2/everything?q=taylor+swift&sources={}&apiKey={}"
+ARTICLE_TEMPLATE_URL = "https://newsapi.org/v2/everything?q=taylor+swift&from=2023-10-15&sources={}&apiKey={}&page={}"
 SOURCE_TEMPLATE_URL = "https://newsapi.org/v2/top-headlines/sources?country={}&apiKey={}" # only fetch north american sources
 
 def fetch_articles(sources, api_key):
-    keywords = ",".join(sources)
-    url = ARTICLE_TEMPLATE_URL.format(keywords, api_key)
+    sources = ",".join(sources)
+    response = []
 
-    response = requests.get(url).json()
+    for i in range(1, 6): # only 100 results per page, so we need to look at 5 pages
+        url = ARTICLE_TEMPLATE_URL.format(sources, api_key, str(i))
+        articles = requests.get(url).json()['articles']
+        response.extend(articles)
 
     json.dump(response, open('500_tswift_articles.json', 'w'))
 
