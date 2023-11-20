@@ -1,5 +1,6 @@
 import requests
 import json
+import matplotlib.pyplot as plt
 
 ARTICLE_TEMPLATE_URL = "https://newsapi.org/v2/everything?q=taylor+swift&from=2023-10-20&sources={}&apiKey={}&page={}"
 SOURCE_TEMPLATE_URL = "https://newsapi.org/v2/top-headlines/sources?country={}&apiKey={}" # only fetch north american sources
@@ -15,7 +16,7 @@ def fetch_articles(sources_lists, api_key):
             response.extend(articles)
 
     print(len(response))
-    json.dump(response, open('500_tswift_articles.json', 'a'))
+    json.dump(response, open('all_tswift_articles.json', 'a'))
 
 def fetch_sources(country_code, api_key):
     url = SOURCE_TEMPLATE_URL.format(country_code, api_key)
@@ -24,6 +25,20 @@ def fetch_sources(country_code, api_key):
     json.dump(response, open(f'{country_code}_sources.json', 'w'))
 
     print(len(response['sources']))
+
+def plot_data(count_dict):
+    # plot number of articles vs sources
+    labels = list(count_dict.keys())
+    values = list(count_dict.values())
+
+    plt.figure(figsize=(12, 8))
+    plt.barh(labels, values, color='skyblue')
+    plt.xlabel('Number of Articles')
+    plt.title('Distribution of All Articles by Source')
+    plt.gca().invert_yaxis()
+    plt.tight_layout()
+
+    plt.savefig('Distribution-of-All-Articles-plot.png')
 
 if __name__ == "__main__":
     us_sources = []
@@ -43,4 +58,16 @@ if __name__ == "__main__":
     all_sources.append(us_sources[40:])
     all_sources[2].extend(ca_sources)
 
-    fetch_articles(all_sources) # need to pass in api key
+    # get counts of articles from each source
+    counts = {}
+
+    with open('all_tswift_articles_Nov_20.json', 'r') as f:
+        data = json.load(f)
+
+        for article in data:
+            if article['source']['id'] not in counts:
+                counts[article['source']['id']] = 1
+            else:
+                counts[article['source']['id']] += 1 
+    
+    plot_data(counts)
