@@ -38,7 +38,7 @@ def plot_data(count_dict):
     plt.gca().invert_yaxis()
     plt.tight_layout()
 
-    plt.savefig('Distribution-of-All-Articles-with-title-description-plot.png')
+    plt.savefig('plots/Distribution-of-All-Articles-with-title-description-plot.png')
 
 if __name__ == "__main__":
     us_sources = []
