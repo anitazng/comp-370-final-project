@@ -2,7 +2,7 @@ import requests
 import json
 import matplotlib.pyplot as plt
 
-ARTICLE_TEMPLATE_URL = "https://newsapi.org/v2/everything?q=taylor+swift&from=2023-10-20&sources={}&apiKey={}&page={}"
+ARTICLE_TEMPLATE_URL = "https://newsapi.org/v2/everything?q=taylor+swift&searchIn=title,description&from=2023-10-20&sources={}&apiKey={}&page={}"
 SOURCE_TEMPLATE_URL = "https://newsapi.org/v2/top-headlines/sources?country={}&apiKey={}" # only fetch north american sources
 
 def fetch_articles(sources_lists, api_key):
@@ -16,7 +16,7 @@ def fetch_articles(sources_lists, api_key):
             response.extend(articles)
 
     print(len(response))
-    json.dump(response, open('all_tswift_articles.json', 'a'))
+    json.dump(response, open('tswift_articles_title_description.json', 'a'))
 
 def fetch_sources(country_code, api_key):
     url = SOURCE_TEMPLATE_URL.format(country_code, api_key)
@@ -38,7 +38,7 @@ def plot_data(count_dict):
     plt.gca().invert_yaxis()
     plt.tight_layout()
 
-    plt.savefig('Distribution-of-All-Articles-plot.png')
+    plt.savefig('Distribution-of-All-Articles-with-title-description-plot.png')
 
 if __name__ == "__main__":
     us_sources = []
@@ -61,7 +61,7 @@ if __name__ == "__main__":
     # get counts of articles from each source
     counts = {}
 
-    with open('all_tswift_articles_Nov_20.json', 'r') as f:
+    with open('tswift_articles_title_description.json', 'r') as f:
         data = json.load(f)
 
         for article in data:
