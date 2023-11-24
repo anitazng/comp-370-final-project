@@ -1,6 +1,6 @@
 import json
 import random
-from config import ALL_TSWIFT_ARTICLES_JSON
+from config import ALL_TSWIFT_ARTICLES_JSON, US_SOURCES_JSON, CA_SOURCES_JSON
 #from data_collection.newsapi_collector import fetch_articles
 
 def balanced_sampling(file_path, sample_size = 500):
@@ -44,8 +44,26 @@ def balanced_sampling(file_path, sample_size = 500):
 
     print(f"Total articles sampled: {len(sampled_articles[:sample_size])}")
 
+def filter_articles_by_country(source_file, articles_file, output_file):
+    with open(source_file, 'r') as file:
+        sources = json.load(file)
+    with open(articles_file, 'r') as file:
+        all_articles = json.load(file)
+    
+    filtered_articles = [article for article in all_articles if article['source'] in sources]
+    with open(output_file, 'w') as file:
+        json.dump(filtered_articles, file, indent=4)
+    
+    print(f"Filtered {len(filtered_articles)} articles into {output_file}.")
+
 
 if __name__ == "__main__":
+    filter_articles_by_country(CA_SOURCES_JSON, ALL_TSWIFT_ARTICLES_JSON, 'ca_tswift.json')
+    filter_articles_by_country(US_SOURCES_JSON, ALL_TSWIFT_ARTICLES_JSON, 'us_tswift.json')
+
+    #now we can do the random sampling either for all north american articles or only those from us, or only those from ca
+    # just change the name of the passing parameter
+    # e.g: us articles: balanced_sampling('us_tswift.json')
     balanced_sampling(ALL_TSWIFT_ARTICLES_JSON)
 
     
