@@ -1,6 +1,6 @@
 import json
 import random
-from collector import fetch_articles
+from data_collection.newsapi_collector import fetch_articles
 
 def balanced_sampling(file_path, sample_size = 500):
 
