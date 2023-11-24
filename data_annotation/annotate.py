@@ -12,4 +12,4 @@ def get_annotation_format(f):
             writer.writerow([article['title'], article['description'], article['url']])
 
 if __name__ == "__main__":
-    get_annotation_format('all_tswift_articles.json')
+    get_annotation_format('sampled_500_articles.json')

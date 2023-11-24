@@ -69,12 +69,12 @@ def plot_data(count_dict):
     plt.figure(figsize=(30, 20))
     plt.barh(labels, values, color='skyblue')
     plt.xlabel('Number of Articles')
-    plt.title('Distribution of All Articles by Source')
+    plt.title('Distribution of Sampled Articles by Source')
     plt.gca().invert_yaxis()
     plt.tight_layout()
 
-    plt.savefig('Distribution-of-All-Articles-plot.png')
+    plt.savefig('Distribution-of-Sampled-Articles-plot.png')
 
 
 if __name__ == "__main__":
-    plot_data(get_source_counts('data/all_tswift_articles.json'))
+    plot_data(get_source_counts('sampled_500_articles.json'))
