@@ -24,7 +24,8 @@ def get_top_words(category, n=10):
     feature_names = vectorizer.get_feature_names_out()
 
     # Filter out category name, 'taylor', and 'swift'
-    filtered_words = [feature_names[i] for i in tfidf_indices if feature_names[i] not in [category.lower(), 'taylor', 'swift','eras','relationship','dating','fans']]
+    filtered_words = [feature_names[i] for i in tfidf_indices if feature_names[i] not in [category.lower(), 'taylor', 'swift','eras','relationship','dating','fans','8217', '8220',
+    '8221', '8216']]
 
     # Get top 10 words (excluding 'taylor', 'swift', and category name)
     top_words = [word for word in filtered_words[:n] if word not in [category.lower(), 'taylor', 'swift']]
